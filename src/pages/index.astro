@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import OpeningMotifs from '../components/OpeningMotifs.astro';
 import { additionalWork, employers, linkedin } from '../data/portfolio';
 import '../styles/cinematic.css';
 const skills = [
@@ -12,6 +13,7 @@ const skills = [
 <Base>
   <section class="opening" aria-labelledby="hero-title">
     <div class="opening-scene"><img src="/traversal-outpost.svg" width="1000" height="740" alt="" fetchpriority="high" /></div>
+    <OpeningMotifs />
     <div class="shell opening-inner">
     <div class="hero-copy">
       <p class="eyebrow hero-stage"><span class="signal" aria-hidden="true"></span> Yash Kalwani <span class="eyebrow-divider"></span> Game developer</p>
