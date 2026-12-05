@@ -1,29 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import { additionalWork, employers, linkedin } from '../data/portfolio';
+import '../styles/cinematic.css';
+const skills = [
+  { icon: 'controller', title: 'Gameplay', detail: 'Unity · C# · Photon Fusion' },
+  { icon: 'server', title: 'Backend', detail: 'Go · REST APIs · Microservices' },
+  { icon: 'database', title: 'Data & cloud', detail: 'Redis · MongoDB · AWS · GCP' },
+  { icon: 'tools', title: 'Tools & profiling', detail: 'Unity Editor · RenderDoc' },
+];
 ---
 <Base>
-  <section class="shell hero" aria-labelledby="hero-title">
+  <section class="opening" aria-labelledby="hero-title">
+    <div class="opening-scene"><img src="/traversal-outpost.svg" width="1000" height="740" alt="" fetchpriority="high" /></div>
+    <div class="shell opening-inner">
     <div class="hero-copy">
       <p class="eyebrow hero-stage"><span class="signal" aria-hidden="true"></span> Yash Kalwani <span class="eyebrow-divider"></span> Game developer</p>
       <h1 id="hero-title" class="hero-stage">I build multiplayer games.<br /><em>And the systems behind them.</em></h1>
       <p class="lede hero-stage">Senior Backend &amp; Gameplay Engineer at SuperGaming. I work in Unity and Go on gameplay, match services, and the tools teams use to build and test them.</p>
-      <div class="hero-stage hero-actions"><a class="cta" href="#work">View selected work <span aria-hidden="true">↘</span></a><a class="plain-link" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-stage hero-actions"><a class="cta" href="#work">View selected work <span aria-hidden="true">↘</span></a><a class="plain-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
     </div>
-    <figure class="hero-art hero-stage">
-      <div class="art-top" aria-hidden="true"><span>WORLD STUDY / 01</span><span>TRAVERSAL</span></div>
-      <div class="art-view"><img src="/traversal-outpost.svg" width="1000" height="740" alt="A winding illuminated rail passes through a gate and across a rocky outpost at dusk." fetchpriority="high" /></div>
-      <figcaption><strong>Traversal Outpost</strong><span>Original concept illustration</span></figcaption>
-    </figure>
+    <aside class="opening-index hero-stage" aria-labelledby="index-title">
+      <h2 id="index-title" class="eyebrow">Project index</h2>
+      <a href="#rails"><img src="/rail-study.svg" width="900" height="600" alt="" /><span><small>01 / Gameplay</small><strong>Rails &amp; Ziplines</strong></span><b aria-hidden="true">↘</b></a>
+      <a href="#gametracker"><img src="/gametracker-study.svg" width="720" height="460" alt="" /><span><small>02 / Backend</small><strong>GameTracker</strong></span><b aria-hidden="true">↘</b></a>
+    </aside>
+    <p class="opening-credit">Traversal Outpost <span>· Original concept illustration</span></p>
+    <div class="opening-skills" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="eyebrow">Tech stack &amp; skills</h2>
+      <ul>{skills.map(skill => <li>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {skill.icon === 'controller' && <path d="M7 7h10a4 4 0 0 1 4 3l1 5a3 3 0 0 1-5 3l-2-2H9l-2 2a3 3 0 0 1-5-3l1-5a4 4 0 0 1 4-3Zm1 3v4m-2-2h4m6-1h.01m2 2h.01" />}
+          {skill.icon === 'server' && <path d="M4 4h16v6H4zm0 10h16v6H4zm4-7h.01M8 17h.01m4-10h5m-5 10h5" />}
+          {skill.icon === 'database' && <path d="M4 6c0-5 16-5 16 0v12c0 5-16 5-16 0Zm0 0c0 5 16 5 16 0M4 12c0 5 16 5 16 0" />}
+          {skill.icon === 'tools' && <path d="M3 17h4l3-10 4 13 3-8h4M3 4h18v16" />}
+        </svg>
+        <div><strong>{skill.title}</strong><span>{skill.detail}</span></div>
+      </li>)}</ul>
+    </div>
+    </div>
   </section>
 
   <section class="shell section" id="work" aria-labelledby="work-title">
     <div class="section-head" data-reveal><span class="eyebrow">01 / Work</span><h2 id="work-title">Selected work<span class="display-mark">.</span></h2><p class="section-intro">Gameplay, tools, and the services that keep a match running.</p></div>
-    <article class="feature feature-rail" data-reveal>
+    <article class="feature feature-rail" id="rails" data-reveal>
       <figure class="feature-media"><img src="/rail-study.svg" width="900" height="600" alt="Concept artwork tracing a traversal rail across a stepped landscape." /><figcaption>01 / Original traversal illustration</figcaption></figure>
       <div class="feature-copy"><p class="eyebrow">01 / Gameplay</p><h3>Rails &amp; Ziplines</h3><p>Networked traversal in Unity, with tools for placing and iterating on routes. My work spanned movement, multiplayer simulation, and the designer’s workflow in the editor.</p><p class="tech">Unity / C# / Multiplayer</p><a class="text-cta" href="/work/rails-and-ziplines/">Read case study <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="feature feature-systems" data-reveal>
+    <article class="feature feature-systems" id="gametracker" data-reveal>
       <figure class="feature-media systems-media"><img src="/gametracker-study.svg" width="720" height="460" alt="Illustrative GameTracker overview with concurrent-player and active-match traces, peak history, regional views, and live server indicators." /><figcaption><span>02 / GameTracker · illustrative data</span><a href="/gametracker-study.svg" aria-label="Open the full-size GameTracker illustration">View full size <span aria-hidden="true">↗</span></a></figcaption></figure>
       <div class="feature-copy"><p class="eyebrow">02 / Live game operations</p><h3>GameTracker</h3><p>I built a backend service and dashboard that shows real-time counts of concurrent players and active matches.</p><p class="feature-extra">The dashboard also monitors live servers, charts historical peaks, and lets teams filter by region and game mode. I integrated GameTracker with Unity to help players rejoin their last match after disconnecting.</p><p class="tech">Go / Redis / Flutter / Unity</p></div>
     </article>
@@ -35,8 +58,7 @@ import { additionalWork, employers, linkedin } from '../data/portfolio';
     <div class="about-copy" data-reveal>
       <p>I started out building Go microservices at Xoriant. When I joined SuperGaming, the backend gave me a way into games: I could work on the services that matches depend on, then follow that work into the Unity client.</p>
       <p>Today I work on both sides. I enjoy figuring out what happens at the boundary between what a player sees and what the game has to keep in sync.</p>
-      <p class="eyebrow tools-label">Tools I work with</p>
-      <ul class="skills"><li>Unity &amp; C#</li><li>Go &amp; REST APIs</li><li>Photon Fusion</li><li>Redis &amp; MongoDB</li><li>RenderDoc</li><li>AWS &amp; Google Cloud</li></ul>
+
     </div>
   </section>
 
