@@ -4,6 +4,14 @@ import { test } from 'node:test';
 
 const read = (pathname) => readFileSync(pathname, 'utf8');
 
+test('the GameTracker illustration includes dashboard features and labels the data as illustrative', () => {
+  const graphic = read('dist/gametracker-dashboard.svg');
+  assert.match(read('dist/index.html'), /href="\/gametracker-dashboard\.svg"/);
+  for (const label of ['Illustrative data', 'Player activity', 'Match activity', 'Players online', 'Matches completed', 'Version', 'Game mode', 'Regions']) {
+    assert.ok(graphic.includes(label), `Missing dashboard label: ${label}`);
+  }
+});
+
 test('the hero delivers original traversal art with a visible illustration credit', () => {
   const home = read('dist/index.html');
   assert.match(home, /<img[^>]+src="\/traversal-outpost\.svg"[^>]+alt="[^"]+"/);

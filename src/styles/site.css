@@ -76,6 +76,8 @@ em { font-style: normal; color: var(--accent); }
 .feature-rail .feature-copy { grid-column: 2; }
 .feature-media { background: #172321; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .feature-media img { width: 100%; }
+.systems-media figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+.systems-media figcaption a { color: var(--accent); }
 .feature-media figcaption { padding: .65rem .9rem; border-top: 1px solid var(--line); font: .68rem/1.5 var(--mono); color: var(--muted); text-transform: uppercase; }
 .feature-copy { position: relative; padding: clamp(1.15rem, 3.4vw, 2.65rem); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; z-index: 1; }
 .feature-copy::before { content: ''; position: absolute; left: 0; top: 0; width: 2.65rem; height: 2px; background: var(--accent); }
