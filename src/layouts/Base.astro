@@ -3,6 +3,7 @@ import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '../styles/site.css';
+import OpeningMotifs from '../components/OpeningMotifs.astro';
 import { github, linkedin } from '../data/portfolio';
 const { title = 'Yash Kalwani — Backend & Gameplay Engineer', description = 'Selected multiplayer gameplay and backend engineering work by Yash Kalwani.' } = Astro.props;
 const home = Astro.url.pathname === '/';
@@ -19,6 +20,7 @@ const nav = [['work', 'Work'], ['skills', 'Skills'], ['about', 'About'], ['exper
   <title>{title}</title>
 </head>
 <body>
+  <OpeningMotifs ambient />
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="topbar" data-header>
     <div class="shell bar-inner">
