@@ -8,7 +8,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 1rem); }
-body { margin: 0; color: var(--paper); background: var(--bg); font: 500 1rem/1.7 var(--sans); }
+body { margin: 0; isolation: isolate; color: var(--paper); background: var(--bg); font: 500 1rem/1.7 var(--sans); }
 body:has(dialog[open]) { overflow: hidden; }
 [hidden] { display: none !important; }
 a { color: inherit; text-underline-offset: .3em; }

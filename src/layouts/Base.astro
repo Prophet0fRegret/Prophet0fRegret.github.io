@@ -3,10 +3,11 @@ import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '../styles/site.css';
+import OpeningMotifs from '../components/OpeningMotifs.astro';
 import { github, linkedin } from '../data/portfolio';
 const { title = 'Yash Kalwani — Backend & Gameplay Engineer', description = 'Selected multiplayer gameplay and backend engineering work by Yash Kalwani.' } = Astro.props;
 const home = Astro.url.pathname === '/';
-const nav = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']];
+const nav = [['work', 'Work'], ['skills', 'Skills'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']];
 ---
 <!doctype html>
 <html lang="en">
@@ -19,6 +20,7 @@ const nav = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'],
   <title>{title}</title>
 </head>
 <body>
+  <OpeningMotifs ambient />
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="topbar" data-header>
     <div class="shell bar-inner">
@@ -27,7 +29,7 @@ const nav = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'],
         {nav.map(([id, name], i) => <a href={`${home ? '' : '/'}#${id}`}><span aria-hidden="true">0{i+1}.</span> {name}</a>)}
       </nav>
       <button type="button" class="menu-trigger" data-open-menu aria-controls="mobile-menu" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
-      <nav class="mobile-fallback" aria-label="Mobile navigation"><a href={`${home ? '' : '/'}#work`}>Work</a> <a href={`${home ? '' : '/'}#about`}>About</a> <a href={`${home ? '' : '/'}#experience`}>Experience</a> <a href={`${home ? '' : '/'}#contact`}>Contact</a></nav>
+      <nav class="mobile-fallback" aria-label="Mobile navigation">{nav.map(([id, name]) => <a href={`${home ? '' : '/'}#${id}`}>{name}</a>)}</nav>
     </div>
   </header>
   <dialog id="mobile-menu" class="mobile-menu" aria-label="Navigation">

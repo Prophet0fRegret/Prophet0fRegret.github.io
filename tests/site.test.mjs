@@ -14,9 +14,17 @@ test('GameTracker links to a standalone illustration with a shared chart and thr
 
 test('the hero delivers original traversal art with a visible illustration credit', () => {
   const home = read('dist/index.html');
-  assert.match(home, /<img[^>]+src="\/traversal-outpost\.svg"[^>]+alt="[^"]+"/);
+  assert.match(home, /<img[^>]+src="\/traversal-outpost\.svg"[^>]+alt=""/);
   assert.match(home, /Original concept illustration/);
   assert.match(read('dist/traversal-outpost.svg'), /<svg\b/);
+});
+
+test('the opening links to both featured projects and exposes the skills strip', () => {
+  const home = read('dist/index.html');
+  for (const id of ['rails', 'gametracker', 'skills']) {
+    assert.match(home, new RegExp(`href="#${id}"`));
+    assert.match(home, new RegExp(`id="${id}"`));
+  }
 });
 
 test('the static build links to a real Rails case-study page and back', () => {
