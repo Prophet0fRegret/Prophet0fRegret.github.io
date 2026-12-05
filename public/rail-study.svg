@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" fill="none">
+<defs>
+ <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#6ab394" stroke-opacity=".14"/></pattern>
+ <pattern id="t" width="7" height="7" patternUnits="userSpaceOnUse"><path d="m0 7 7-7" stroke="#536f61" stroke-opacity=".48"/></pattern>
+ <marker id="a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" stroke="#c6ffe2" stroke-width="1.5" fill="none"/></marker>
+ <path id="rail" d="M66 432C201 442 238 268 372 279C513 291 553 195 651 166C713 147 769 174 826 112"/>
+</defs>
+<rect width="900" height="600" fill="#152321"/><rect x="36" y="35" width="828" height="530" fill="url(#g)" stroke="#345247"/>
+<path d="m37 493 126-94 70 21 115-101 123 31 111-86 111 13 83-72 87 22v338H37z" fill="#1b302b"/><path d="m37 528 117-77 96 24 126-99 111 34 105-76 112 14 84-62 75 16v263H37z" fill="#213b32"/><path d="m37 559 129-57 105 20 113-69 116 26 103-58 120 21 72-41 68 14v150H37z" fill="url(#t)" stroke="#4a7464"/>
+<g stroke="#4a7464" stroke-opacity=".65"><path d="m37 465 101-87 78 18 110-106 137 28 94-90 120 14 84-74 102 16"/><path d="m37 509 123-85 81 22 117-102 122 32 107-80 112 14 85-66 79 20"/><path d="m48 543 115-66 97 22 120-85 115 29 102-67 113 17 85-57 68 16"/></g>
+<g stroke="#81b49d" stroke-width="2" opacity=".7"><path d="M137 427v76m-13 0h26m100-154v124m-13 0h26m132-193v174m-13 0h26m135-218v166m-13 0h26m107-239v209m-13 0h26m91-215v168m-13 0h26"/><path d="M137 496l112-101m0 72 146-122m0 101 149-127m0 75 119-140m0 117 91-115" opacity=".45"/></g>
+<use href="#rail" stroke="#0e1816" stroke-width="16"/><use href="#rail" stroke="#5f997f" stroke-width="10"/><use href="#rail" stroke="#beffdb" stroke-width="3"/>
+<path d="M353 261c21 0 53 4 82 0" stroke="#c6ffe2" stroke-width="1.4" marker-end="url(#a)"/><path d="M613 159c18-12 34-17 53-21" stroke="#c6ffe2" stroke-width="1.4" marker-end="url(#a)"/>
+<g fill="#11201b" stroke="#c6ffe2" stroke-width="2"><circle cx="66" cy="432" r="6"/><circle cx="372" cy="279" r="6"/><circle cx="826" cy="112" r="6"/></g>
+<g stroke="#8ad4ad" stroke-width="1" stroke-dasharray="4 5"><path d="M66 416v-42h84"/><path d="M372 295v48h78"/><path d="M826 125v51h-64"/></g>
+<g fill="#a8d7c1" font-family="monospace" font-size="13" letter-spacing="2"><text x="59" y="69">TRAVERSAL / PATH STUDY</text><text x="59" y="96" opacity=".7">ILLUSTRATIVE ROUTE</text><text x="79" y="364">ENTRY</text><text x="395" y="334">BOOST</text><text x="758" y="198">EXIT</text><text x="742" y="536">FIG. 01</text></g>
+</svg>

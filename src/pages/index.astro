@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { additionalWork, employers, linkedin } from '../data/portfolio';
+---
+<Base>
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-stage">Yash Kalwani <span class="eyebrow-divider"></span> India</p>
+      <h1 id="hero-title" class="hero-stage">I build multiplayer <em>games and the services behind them.</em></h1>
+      <p class="lede hero-stage">Senior Backend &amp; Gameplay Engineer at SuperGaming. I work in Unity and Go on gameplay, match services, and the tools teams use to build and test them.</p>
+      <div class="hero-stage hero-actions"><a class="cta" href="#work">View selected work <span aria-hidden="true">↘</span></a><a class="plain-link" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <aside class="hero-margin" aria-label="Engineering focus"><span>01 / Gameplay</span><span>02 / Game services</span><span>03 / Developer tools</span></aside>
+  </section>
+
+  <section class="shell section" id="work" aria-labelledby="work-title">
+    <div class="section-head" data-reveal><span class="eyebrow">01 / Selected work</span><h2 id="work-title">Inside the game.<br /><em>Behind the match.</em></h2></div>
+    <article class="feature feature-rail" data-reveal>
+      <figure class="feature-media"><img src="/rail-study.svg" width="900" height="600" alt="Concept artwork tracing a traversal rail across a stepped landscape." /><figcaption>01 / Original traversal illustration</figcaption></figure>
+      <div class="feature-copy"><p class="eyebrow">Featured / Gameplay</p><h3>Rails &amp; Ziplines</h3><p>Networked traversal in Unity, with tools for placing and iterating on routes. My work spanned movement, multiplayer simulation, and the designer’s workflow in the editor.</p><p class="tech">Unity / C# / Multiplayer</p><a class="text-cta" href="/work/rails-and-ziplines/">Read case study <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="feature feature-systems" data-reveal>
+      <figure class="feature-media systems-media"><img src="/match-study.svg" width="720" height="460" alt="Illustrative flow from player disconnect through match lookup to reconnect." /><figcaption>02 / Simplified reconnect flow</figcaption></figure>
+      <div class="feature-copy"><p class="eyebrow">Featured / Game backend</p><h3>Live Match Tracking &amp; Reconnection</h3><p>A Go service and dashboard for tracking live players and servers, with Unity integration to look up a player’s last match.</p><p class="tech">Go / Redis / Unity / Flutter</p></div>
+    </article>
+    <div class="archive" data-reveal><p class="eyebrow">More work</p><ul class="archive-list">{additionalWork.map(work => <li><p class="eyebrow">{work.label}</p><h3>{work.title}</h3><p>{work.detail}</p></li>)}</ul></div>
+  </section>
+
+  <section class="shell section split" id="about" aria-labelledby="about-title">
+    <div class="section-head" data-reveal><span class="eyebrow">02 / About me</span><h2 id="about-title">How I got<br /><em>into games.</em></h2></div>
+    <div class="about-copy" data-reveal>
+      <p>I started out building Go microservices at Xoriant. When I joined SuperGaming, the backend gave me a way into games: I could work on the services that matches depend on, then follow that work into the Unity client.</p>
+      <p>Today I work on both sides. I enjoy figuring out what happens at the boundary between what a player sees and what the game has to keep in sync.</p>
+      <p class="eyebrow tools-label">Tools I work with</p>
+      <ul class="skills"><li>Unity &amp; C#</li><li>Go &amp; REST APIs</li><li>Photon Fusion</li><li>Redis &amp; MongoDB</li><li>RenderDoc</li><li>AWS &amp; Google Cloud</li></ul>
+    </div>
+  </section>
+
+  <section class="shell section" id="experience" aria-labelledby="experience-title">
+    <div class="section-head" data-reveal><span class="eyebrow">03 / Experience</span><h2 id="experience-title">Where I’ve worked.</h2></div>
+    <div class="experience" data-tabs data-reveal>
+      <div class="employer-list" aria-label="Employers" data-tab-list>
+        {employers.map(employer => <button type="button" hidden data-tab id={`tab-${employer.id}`} aria-controls={`role-${employer.id}`}><span>{employer.name}</span><span class="eyebrow">{employer.years}</span></button>)}
+      </div>
+      <div class="employer-panels">
+        {employers.map(employer => <section class="employer-panel" id={`role-${employer.id}`} data-panel><h3>{employer.name}</h3><ul>{employer.roles.map(role => <li><p class="eyebrow">{role.dates}</p><h4>{role.title}</h4><p>{role.detail}</p></li>)}</ul></section>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section contact" id="contact" aria-labelledby="contact-title">
+    <div data-reveal><p class="eyebrow">04 / Contact</p><h2 id="contact-title">Get in touch.</h2><p>For a copy of my résumé or a conversation about multiplayer gameplay and game services, reach out on LinkedIn.</p><a class="cta" href={linkedin}>Connect on LinkedIn <span aria-hidden="true">↗</span></a></div>
+  </section>
+</Base>
