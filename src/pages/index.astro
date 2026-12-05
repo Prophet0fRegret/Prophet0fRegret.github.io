@@ -5,23 +5,27 @@ import { additionalWork, employers, linkedin } from '../data/portfolio';
 <Base>
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow hero-stage">Yash Kalwani <span class="eyebrow-divider"></span> India</p>
-      <h1 id="hero-title" class="hero-stage">I build multiplayer <em>games and the services behind them.</em></h1>
+      <p class="eyebrow hero-stage"><span class="signal" aria-hidden="true"></span> Yash Kalwani <span class="eyebrow-divider"></span> Game developer</p>
+      <h1 id="hero-title" class="hero-stage">I build multiplayer games.<br /><em>And the systems behind them.</em></h1>
       <p class="lede hero-stage">Senior Backend &amp; Gameplay Engineer at SuperGaming. I work in Unity and Go on gameplay, match services, and the tools teams use to build and test them.</p>
       <div class="hero-stage hero-actions"><a class="cta" href="#work">View selected work <span aria-hidden="true">↘</span></a><a class="plain-link" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
     </div>
-    <aside class="hero-margin" aria-label="Engineering focus"><span>01 / Gameplay</span><span>02 / Game services</span><span>03 / Developer tools</span></aside>
+    <figure class="hero-art hero-stage">
+      <div class="art-top" aria-hidden="true"><span>WORLD STUDY / 01</span><span>TRAVERSAL</span></div>
+      <div class="art-view"><img src="/traversal-outpost.svg" width="1000" height="740" alt="A winding illuminated rail passes through a gate and across a rocky outpost at dusk." fetchpriority="high" /></div>
+      <figcaption><strong>Traversal Outpost</strong><span>Original concept illustration</span></figcaption>
+    </figure>
   </section>
 
   <section class="shell section" id="work" aria-labelledby="work-title">
-    <div class="section-head" data-reveal><span class="eyebrow">01 / Selected work</span><h2 id="work-title">Inside the game.<br /><em>Behind the match.</em></h2></div>
+    <div class="section-head" data-reveal><span class="eyebrow">01 / Work</span><h2 id="work-title">Selected work<span class="display-mark">.</span></h2><p class="section-intro">Gameplay, tools, and the services that keep a match running.</p></div>
     <article class="feature feature-rail" data-reveal>
       <figure class="feature-media"><img src="/rail-study.svg" width="900" height="600" alt="Concept artwork tracing a traversal rail across a stepped landscape." /><figcaption>01 / Original traversal illustration</figcaption></figure>
-      <div class="feature-copy"><p class="eyebrow">Featured / Gameplay</p><h3>Rails &amp; Ziplines</h3><p>Networked traversal in Unity, with tools for placing and iterating on routes. My work spanned movement, multiplayer simulation, and the designer’s workflow in the editor.</p><p class="tech">Unity / C# / Multiplayer</p><a class="text-cta" href="/work/rails-and-ziplines/">Read case study <span aria-hidden="true">↗</span></a></div>
+      <div class="feature-copy"><p class="eyebrow">01 / Gameplay</p><h3>Rails &amp; Ziplines</h3><p>Networked traversal in Unity, with tools for placing and iterating on routes. My work spanned movement, multiplayer simulation, and the designer’s workflow in the editor.</p><p class="tech">Unity / C# / Multiplayer</p><a class="text-cta" href="/work/rails-and-ziplines/">Read case study <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="feature feature-systems" data-reveal>
       <figure class="feature-media systems-media"><img src="/match-study.svg" width="720" height="460" alt="Illustrative flow from player disconnect through match lookup to reconnect." /><figcaption>02 / Simplified reconnect flow</figcaption></figure>
-      <div class="feature-copy"><p class="eyebrow">Featured / Game backend</p><h3>Live Match Tracking &amp; Reconnection</h3><p>A Go service and dashboard for tracking live players and servers, with Unity integration to look up a player’s last match.</p><p class="tech">Go / Redis / Unity / Flutter</p></div>
+      <div class="feature-copy"><p class="eyebrow">02 / Game backend</p><h3>Live Match Tracking &amp; Reconnection</h3><p>A Go service and dashboard for tracking live players and servers, with Unity integration to look up a player’s last match.</p><p class="tech">Go / Redis / Unity / Flutter</p></div>
     </article>
     <div class="archive" data-reveal><p class="eyebrow">More work</p><ul class="archive-list">{additionalWork.map(work => <li><p class="eyebrow">{work.label}</p><h3>{work.title}</h3><p>{work.detail}</p></li>)}</ul></div>
   </section>

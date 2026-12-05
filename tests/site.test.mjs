@@ -4,6 +4,13 @@ import { test } from 'node:test';
 
 const read = (pathname) => readFileSync(pathname, 'utf8');
 
+test('the hero delivers original traversal art with a visible illustration credit', () => {
+  const home = read('dist/index.html');
+  assert.match(home, /<img[^>]+src="\/traversal-outpost\.svg"[^>]+alt="[^"]+"/);
+  assert.match(home, /Original concept illustration/);
+  assert.match(read('dist/traversal-outpost.svg'), /<svg\b/);
+});
+
 test('the static build links to a real Rails case-study page and back', () => {
   assert.ok(existsSync('dist/index.html'), 'the static portfolio has not been built');
   const home = read('dist/index.html');
