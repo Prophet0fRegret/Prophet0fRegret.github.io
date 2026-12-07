@@ -4,6 +4,18 @@ import { test } from 'node:test';
 
 const read = (pathname) => readFileSync(pathname, 'utf8');
 
+test('shareable pages include canonical URLs and a public JPEG preview', () => {
+  const origin = 'https://prophet0fregret.github.io';
+  for (const path of ['/', '/work/rails-and-ziplines/']) {
+    const html = read(`dist${path}index.html`);
+    assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+    assert.ok(html.includes(`property="og:url" content="${origin}${path}"`));
+    assert.ok(html.includes(`property="og:image" content="${origin}/social-preview.jpg"`));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  }
+  assert.equal(readFileSync('dist/social-preview.jpg').subarray(0, 3).toString('hex'), 'ffd8ff');
+});
+
 test('featured gameplay and BSV work are present in the published build', () => {
   const home = read('dist/index.html');
   for (const label of ['Control Point Domination', 'Impulse &amp; Incendiary Nades', 'Out of Bounds', 'RenderDoc on Android']) {
