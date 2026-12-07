@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Control Point Domination — Yash Kalwani" description="A multiplayer gameplay case study covering match setup, spawning, timers, objectives, and scoring in Unity.">
+  <article class="shell case domination-case">
+    <a class="back" href="/#domination">← Back to selected work</a>
+    <p class="eyebrow">Case study / 02</p>
+    <h1>Control Point <em>Domination.</em></h1>
+    <p class="case-lede">I built the match flow for a networked team objective mode in Unity, from initial spawning to capture, scoring, and respawns.</p>
+    <figure class="case-figure">
+      <video controls muted playsinline preload="none" data-domination-showcase poster="/domination-capture.webp" width="1280" height="590" aria-label="Control Point Domination gameplay: capture, defend, contest, and victory">
+        <source src="/domination-match-flow.mp4" type="video/mp4" />
+      </video>
+      <figcaption>Gameplay highlights: capture, defend, contest, and victory. <a href="/domination-match-flow.mp4">Open video</a></figcaption>
+    </figure>
+    <div class="case-body">
+      <aside><p class="eyebrow">Focus</p><p>Match flow<br />Networked objectives<br />Spawning and HUD</p></aside>
+      <div class="mode-details">
+        <section aria-labelledby="match-flow"><h2 id="match-flow">Match setup and spawning</h2><p>I implemented the opening setup, initial team spawns, and match timers. I also handled spawn selection for players joining or respawning after the match was already in progress.</p></section>
+        <section aria-labelledby="objective-state"><h2 id="objective-state">Objective state and scoring</h2><p>I implemented capture, ownership, and contested states, along with team scoring. I wired that networked state into the HUD so players could see what was happening at each objective during the match.</p>
+          <div class="mode-stills">
+            <figure class="case-figure"><img src="/domination-contest.webp" width="1040" height="480" loading="lazy" alt="Gameplay still showing the Contest phase and objective HUD." /><figcaption>Contesting a control point.</figcaption></figure>
+            <figure class="case-figure"><img src="/domination-victory.webp" width="1040" height="480" loading="lazy" alt="The match ends on the Victory screen." /><figcaption>The match ends with a victory result.</figcaption></figure>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-domination-showcase]');
+  if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.muted = true;
+    void video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+  }
+</script>
+
+<style>
+  .domination-case { max-width: 75rem; }
+  .domination-case .case-figure, .domination-case .case-body { max-width: none; }
+  .case-figure video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 590; background: var(--bg); }
+  .mode-details > section + section { margin-top: 2rem; }
+  .mode-details h2 + p { max-width: 68ch; }
+  .mode-stills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+  @media (max-width: 520px) { .mode-stills { grid-template-columns: 1fr; } }
+</style>

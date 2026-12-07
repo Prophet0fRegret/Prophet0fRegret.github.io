@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import GameplayClip from '../components/GameplayClip.astro';
 import OpeningMotifs from '../components/OpeningMotifs.astro';
 import { additionalWork, employers, linkedin } from '../data/portfolio';
 import '../styles/cinematic.css';
@@ -25,8 +26,8 @@ const skills = [
     <aside class="opening-index hero-stage" aria-labelledby="index-title">
       <h2 id="index-title" class="eyebrow">Project index</h2>
       <a href="#rails"><img src="/rail-pitch-still.webp" width="480" height="270" alt="" /><span><small>01 / Gameplay</small><strong>Rails &amp; Ziplines</strong></span><b aria-hidden="true">↘</b></a>
-      <a href="#domination"><span class="project-glyph" aria-hidden="true">◎</span><span><small>02 / Gameplay</small><strong>Control Point Domination</strong></span><b aria-hidden="true">↘</b></a>
-      <a href="#grenades"><span class="project-glyph" aria-hidden="true">◇</span><span><small>03 / Gameplay</small><strong>Impulse &amp; Incendiary Nades</strong></span><b aria-hidden="true">↘</b></a>
+      <a href="#domination"><img src="/domination-capture.webp" width="1040" height="480" alt="" /><span><small>02 / Gameplay</small><strong>Control Point Domination</strong></span><b aria-hidden="true">↘</b></a>
+      <a href="#grenades"><img src="/incendiary-preview.webp" width="560" height="314" alt="" /><span><small>03 / Gameplay</small><strong>Impulse &amp; Incendiary Nades</strong></span><b aria-hidden="true">↘</b></a>
       <a href="#gametracker"><img src="/gametracker-study.svg" width="720" height="460" alt="" /><span><small>04 / Backend</small><strong>GameTracker</strong></span><b aria-hidden="true">↘</b></a>
       <a href="#bsv"><img src="/bsv-study.svg" width="720" height="460" alt="" /><span><small>05 / Backend</small><strong>BSV</strong></span><b aria-hidden="true">↘</b></a>
     </aside>
@@ -53,18 +54,18 @@ const skills = [
       <div class="feature-copy"><p class="eyebrow">01 / Gameplay</p><h3>Rails &amp; Ziplines</h3><p>Networked traversal in Unity, with tools for placing and iterating on routes. My work spanned movement, multiplayer simulation, and the designer’s workflow in the editor.</p><p class="tech">Unity / C# / Multiplayer</p><a class="text-cta" href="/work/rails-and-ziplines/">Read case study <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="feature feature-systems" id="domination" data-reveal>
-      <figure class="feature-media gameplay-panel">
-        <div class="gameplay-diagram"><p class="eyebrow">Match flow</p><ol class="round-flow" aria-label="Control Point match flow"><li>Setup</li><li>Spawn</li><li>Capture</li><li>Score</li></ol></div>
-        <figcaption>02 / Control Point · simplified match flow</figcaption>
+      <figure class="feature-media motion-preview">
+        <picture><source media="(prefers-reduced-motion: no-preference)" srcset="/domination-capture-preview.gif" /><img src="/domination-capture.webp" width="1040" height="480" loading="lazy" alt="Gameplay showing a player at a capture zone with the control point HUD visible." /></picture>
+        <figcaption><span>02 / Control Point · gameplay preview</span><button type="button" data-preview-toggle hidden>Pause preview</button></figcaption>
       </figure>
-      <div class="feature-copy"><p class="eyebrow">02 / Multiplayer game mode</p><h3>Control Point Domination</h3><p>I implemented the mode’s match flow from the opening setup and initial team spawns through match timers, objective capture, scoring, and respawns.</p><p class="feature-extra">I wired the networked ownership and contested states into the HUD and handled spawn selection for players joining or respawning during a match.</p><p class="tech">Unity / C# / Networked game state</p></div>
+      <div class="feature-copy"><p class="eyebrow">02 / Multiplayer game mode</p><h3>Control Point Domination</h3><p>I implemented the mode’s match flow from the opening setup and initial team spawns through match timers, objective capture, scoring, and respawns.</p><p class="feature-extra">I wired the networked ownership and contested states into the HUD and handled spawn selection for players joining or respawning during a match.</p><p class="tech">Unity / C# / Networked game state</p><a class="text-cta" href="/work/control-point-domination/">Read case study <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="feature feature-rail" id="grenades" data-reveal>
-      <figure class="feature-media gameplay-panel">
-        <div class="gameplay-diagram"><p class="eyebrow">Throwable mechanics</p><dl class="throwable-pair"><div><dt>Impulse</dt><dd>Displaces characters with force rather than dealing damage.</dd></div><div><dt>Incendiary</dt><dd>Spreads fire and applies damage over time, with obstacle-aware behavior.</dd></div></dl></div>
-        <figcaption>03 / Comparing the two gameplay effects</figcaption>
-      </figure>
-      <div class="feature-copy"><p class="eyebrow">03 / Combat gameplay</p><h3>Impulse &amp; Incendiary Nades</h3><p>I implemented two throwables with distinct gameplay roles and worked on projectile replication, pooling, and lifecycle handling.</p><p class="tech">Unity / C# / Physics / Projectile replication</p></div>
+      <div class="feature-media grenade-highlight" role="group" aria-label="Impulse and Incendiary gameplay previews">
+        <GameplayClip src="/impulse-preview.mp4" poster="/impulse-preview.webp" label="Impulse grenade gameplay preview" caption="Impulse" loop />
+        <GameplayClip src="/incendiary-preview.mp4" poster="/incendiary-preview.webp" label="Incendiary grenade gameplay preview" caption="Incendiary" loop />
+      </div>
+      <div class="feature-copy"><p class="eyebrow">03 / Combat gameplay</p><h3>Impulse &amp; Incendiary Nades</h3><p>I implemented two throwables with distinct gameplay roles: Impulse displaces players without damage, while Incendiary spreads fire and applies damage over time.</p><p class="tech">Unity / C# / Physics / Projectile replication</p><a class="text-cta" href="/work/impulse-and-incendiary/">Read case study <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="feature feature-systems" id="gametracker" data-reveal>
       <figure class="feature-media systems-media"><img src="/gametracker-study.svg" width="720" height="460" alt="Illustrative GameTracker overview with concurrent-player and active-match traces, peak history, regional views, and live server indicators." /><figcaption><span>04 / GameTracker · illustrative data</span><a href="/gametracker-study.svg" aria-label="Open the full-size GameTracker illustration">View full size <span aria-hidden="true">↗</span></a></figcaption></figure>
@@ -104,10 +105,10 @@ const skills = [
 </Base>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('[data-preview-toggle]');
-  const previewSource = document.querySelector<HTMLSourceElement>('.rails-preview source');
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-  if (toggle && previewSource) {
+  for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-preview-toggle]')) {
+    const previewSource = toggle.closest('figure')?.querySelector<HTMLSourceElement>('picture source');
+    if (!previewSource) continue;
     let paused = false;
     const update = () => {
       toggle.hidden = !motion.matches;

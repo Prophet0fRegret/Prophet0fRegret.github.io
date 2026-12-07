@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameplayClip from '../../components/GameplayClip.astro';
+---
+<Base title="Impulse & Incendiary Nades — Yash Kalwani" description="A Unity gameplay case study on two throwables: force-based displacement and persistent area damage.">
+  <article class="shell case grenade-case">
+    <a class="back" href="/#grenades">← Back to selected work</a>
+    <p class="eyebrow">Case study / 03</p>
+    <h1>Impulse <em>&amp; Incendiary Nades.</em></h1>
+    <p class="case-lede">Two multiplayer throwables with different purposes: moving players and controlling space.</p>
+    <div class="case-body">
+      <aside><p class="eyebrow">Focus</p><p>Unity gameplay<br />Physics and projectiles<br />Networked replication</p></aside>
+      <div class="grenade-details">
+        <section aria-labelledby="impulse-title">
+          <h2 id="impulse-title">Impulse: displacement without damage</h2>
+          <p>I implemented the force-based interaction with the character controller so the throwable displaces players rather than dealing damage.</p>
+          <div class="grenade-media">
+            <GameplayClip class="case-figure" src="/impulse-preview.mp4" poster="/impulse-preview.webp" label="First gameplay example of the Impulse grenade" caption="Impulse · gameplay example 01" loop />
+            <GameplayClip class="case-figure" src="/impulse-alt.mp4" poster="/impulse-alt.webp" label="Second gameplay example of the Impulse grenade" caption="Impulse · gameplay example 02" loop />
+          </div>
+        </section>
+        <section aria-labelledby="incendiary-title">
+          <h2 id="incendiary-title">Incendiary: fire spread and area damage</h2>
+          <p>I implemented fire spread and damage over time, including how the spread interacts with obstacles. I also worked on the projectile lifecycle, replication, and pooling.</p>
+          <div class="grenade-media">
+            <GameplayClip class="case-figure" src="/incendiary-preview.mp4" poster="/incendiary-preview.webp" label="Short Incendiary grenade gameplay example" caption="Incendiary · gameplay loop" loop />
+            <GameplayClip class="case-figure" src="/incendiary-showcase.mp4" poster="/incendiary-showcase.webp" label="Incendiary gameplay showcase" caption="Incendiary · extended gameplay clip" width={1080} height={750} />
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .grenade-case { max-width: 75rem; }
+  .grenade-case .case-body { max-width: none; }
+  .grenade-details > section + section { margin-top: 2.5rem; }
+  .grenade-details h2 + p { max-width: 68ch; }
+  .grenade-media { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+</style>
