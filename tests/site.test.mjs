@@ -24,12 +24,32 @@ test('Selected Work and the project index use the same five-project order', () =
   assert.doesNotMatch(home, /gameplay-studies/);
 });
 
-test('the Rails showcase has opt-in playback and a real MP4 asset', () => {
+test('the Rails showcase defaults to muted and keeps playback controls', () => {
   const page = read('dist/work/rails-and-ziplines/index.html');
   assert.match(page, /<video\b[^>]*\bcontrols\b[^>]*preload="none"/);
-  assert.doesNotMatch(page, /<video\b[^>]*\bautoplay\b/);
+  assert.match(page, /<video\b[^>]*\bmuted\b[^>]*\bdata-rails-showcase\b/);
   assert.match(page, /<source src="\/rails-and-ziplines-showcase\.mp4" type="video\/mp4"/);
   assert.equal(readFileSync('dist/rails-and-ziplines-showcase.mp4').toString('ascii', 4, 8), 'ftyp');
+});
+
+test('the Rails feature uses a GIF with a still for reduced motion', () => {
+  const home = read('dist/index.html');
+  assert.match(home, /<source media="\(prefers-reduced-motion: no-preference\)" srcset="\/rail-pitch-preview\.gif"/);
+  assert.match(home, /<img src="\/rail-pitch-still\.webp"/);
+  const preview = readFileSync('dist/rail-pitch-preview.gif');
+  assert.match(preview.toString('ascii', 0, 6), /^GIF8[79]a$/);
+  assert.ok(preview.includes(Buffer.from('NETSCAPE2.0\x03\x01\x00\x00\x00')), 'GIF must loop indefinitely');
+  assert.match(home, /data-preview-toggle/);
+});
+
+test('each Rails case-study section gets its own looping clip and still', () => {
+  const page = read('dist/work/rails-and-ziplines/index.html');
+  for (const [section, stem] of [['player-experience', 'rail-player-experience'], ['authoring-workflow', 'rail-authoring-workflow']]) {
+    const markup = page.match(new RegExp(`<section aria-labelledby="${section}"[^>]*>([^]*?)</section>`))?.[1] ?? '';
+    assert.ok(markup.indexOf('</p>') >= 0 && markup.indexOf(`srcset="/${stem}.gif"`) > markup.indexOf('</p>'));
+    assert.ok(markup.includes(`src="/${stem}.webp"`) && markup.includes('data-clip-toggle'));
+    assert.ok(readFileSync(`dist/${stem}.gif`).includes(Buffer.from('NETSCAPE2.0\x03\x01\x00\x00\x00')));
+  }
 });
 
 test('GameTracker links to a standalone illustration with a shared chart and three supporting views', () => {

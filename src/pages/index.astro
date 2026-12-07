@@ -24,7 +24,7 @@ const skills = [
     </div>
     <aside class="opening-index hero-stage" aria-labelledby="index-title">
       <h2 id="index-title" class="eyebrow">Project index</h2>
-      <a href="#rails"><img src="/rail-study.svg" width="900" height="600" alt="" /><span><small>01 / Gameplay</small><strong>Rails &amp; Ziplines</strong></span><b aria-hidden="true">↘</b></a>
+      <a href="#rails"><img src="/rail-pitch-still.webp" width="480" height="270" alt="" /><span><small>01 / Gameplay</small><strong>Rails &amp; Ziplines</strong></span><b aria-hidden="true">↘</b></a>
       <a href="#domination"><span class="project-glyph" aria-hidden="true">◎</span><span><small>02 / Gameplay</small><strong>Control Point Domination</strong></span><b aria-hidden="true">↘</b></a>
       <a href="#grenades"><span class="project-glyph" aria-hidden="true">◇</span><span><small>03 / Gameplay</small><strong>Impulse &amp; Incendiary Nades</strong></span><b aria-hidden="true">↘</b></a>
       <a href="#gametracker"><img src="/gametracker-study.svg" width="720" height="460" alt="" /><span><small>04 / Backend</small><strong>GameTracker</strong></span><b aria-hidden="true">↘</b></a>
@@ -49,7 +49,7 @@ const skills = [
   <section class="shell section" id="work" aria-labelledby="work-title">
     <div class="section-head" data-reveal><span class="eyebrow">01 / Work</span><h2 id="work-title">Selected work<span class="display-mark">.</span></h2><p class="section-intro">Gameplay, tools, and the services that keep a match running.</p></div>
     <article class="feature feature-rail" id="rails" data-reveal>
-      <figure class="feature-media"><img src="/rail-study.svg" width="900" height="600" alt="Concept artwork tracing a traversal rail across a stepped landscape." /><figcaption>01 / Original traversal illustration</figcaption></figure>
+      <figure class="feature-media rails-preview"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/rail-pitch-preview.gif" /><img src="/rail-pitch-still.webp" width="560" height="314" loading="lazy" alt="A player grinds along a glowing rail that curves around rocks." /></picture><figcaption><span>01 / Rail traversal · gameplay preview</span><button type="button" data-preview-toggle hidden>Pause preview</button></figcaption></figure>
       <div class="feature-copy"><p class="eyebrow">01 / Gameplay</p><h3>Rails &amp; Ziplines</h3><p>Networked traversal in Unity, with tools for placing and iterating on routes. My work spanned movement, multiplayer simulation, and the designer’s workflow in the editor.</p><p class="tech">Unity / C# / Multiplayer</p><a class="text-cta" href="/work/rails-and-ziplines/">Read case study <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="feature feature-systems" id="domination" data-reveal>
@@ -102,3 +102,20 @@ const skills = [
     <div data-reveal><p class="eyebrow">04 / Contact</p><h2 id="contact-title">Get in touch.</h2><p>For a copy of my résumé or a conversation about multiplayer gameplay and game services, reach out on LinkedIn.</p><a class="cta" href={linkedin}>Connect on LinkedIn <span aria-hidden="true">↗</span></a></div>
   </section>
 </Base>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-preview-toggle]');
+  const previewSource = document.querySelector<HTMLSourceElement>('.rails-preview source');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if (toggle && previewSource) {
+    let paused = false;
+    const update = () => {
+      toggle.hidden = !motion.matches;
+      previewSource.media = paused ? 'not all' : motion.media;
+      toggle.textContent = paused ? 'Play preview' : 'Pause preview';
+    };
+    toggle.addEventListener('click', () => { paused = !paused; update(); });
+    motion.addEventListener('change', update);
+    update();
+  }
+</script>
