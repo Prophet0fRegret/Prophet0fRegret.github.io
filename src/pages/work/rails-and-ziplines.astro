@@ -7,7 +7,12 @@ import Base from '../../layouts/Base.astro';
     <p class="eyebrow">Case study / 01</p>
     <h1>Rails <em>&amp; Ziplines.</em></h1>
     <p class="case-lede">Networked traversal in Unity, with editor tooling for building and iterating on routes.</p>
-    <figure class="case-figure"><img src="/rail-study.svg" alt="Concept illustration of a rail crossing a stepped landscape, with marked route points." width="900" height="600" /><figcaption>Original illustration, not a game screenshot.</figcaption></figure>
+    <figure class="case-figure">
+      <video controls playsinline preload="none" poster="/rail-study.svg" width="1280" height="720" aria-label="Prime Rush Rails and Ziplines gameplay showcase">
+        <source src="/rails-and-ziplines-showcase.mp4" type="video/mp4" />
+      </video>
+      <figcaption>Rails &amp; Ziplines in action. Footage from the Prime Rush launch gameplay trailer by SuperGaming. <a href="/rails-and-ziplines-showcase.mp4">Open video</a></figcaption>
+    </figure>
     <div class="case-body">
       <aside><p class="eyebrow">Focus</p><p>Gameplay simulation<br />Networked movement<br />Unity editor tooling</p></aside>
       <div><h2>The player experience</h2><p>Traversal has to feel responsive to the player using the rail, while the rest of the match sees the same movement. My work covered entry and exit, boost, direction changes, and the presentation of local and remote players.</p>
@@ -16,3 +21,7 @@ import Base from '../../layouts/Base.astro';
     </div>
   </article>
 </Base>
+
+<style>
+  .case-figure video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); }
+</style>

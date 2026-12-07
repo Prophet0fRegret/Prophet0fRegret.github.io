@@ -4,6 +4,14 @@ import { test } from 'node:test';
 
 const read = (pathname) => readFileSync(pathname, 'utf8');
 
+test('the Rails showcase has opt-in playback and a real MP4 asset', () => {
+  const page = read('dist/work/rails-and-ziplines/index.html');
+  assert.match(page, /<video\b[^>]*\bcontrols\b[^>]*preload="none"/);
+  assert.doesNotMatch(page, /<video\b[^>]*\bautoplay\b/);
+  assert.match(page, /<source src="\/rails-and-ziplines-showcase\.mp4" type="video\/mp4"/);
+  assert.equal(readFileSync('dist/rails-and-ziplines-showcase.mp4').toString('ascii', 4, 8), 'ftyp');
+});
+
 test('GameTracker links to a standalone illustration with a shared chart and three supporting views', () => {
   assert.match(read('dist/index.html'), /href="\/gametracker-study\.svg"/);
   const graphic = read('dist/gametracker-study.svg');
