@@ -2,26 +2,71 @@
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="Rails & Ziplines — Yash Kalwani" description="A case study about multiplayer traversal and Unity authoring tools.">
-  <article class="shell case">
+  <article class="shell case rails-case">
     <a class="back" href="/#work">← Back to selected work</a>
     <p class="eyebrow">Case study / 01</p>
     <h1>Rails <em>&amp; Ziplines.</em></h1>
     <p class="case-lede">Networked traversal in Unity, with editor tooling for building and iterating on routes.</p>
     <figure class="case-figure">
-      <video controls playsinline preload="none" poster="/rail-study.svg" width="1280" height="720" aria-label="Prime Rush Rails and Ziplines gameplay showcase">
+      <video controls muted playsinline preload="none" data-rails-showcase poster="/rail-pitch-still.webp" width="1280" height="720" aria-label="Prime Rush Rails and Ziplines gameplay showcase">
         <source src="/rails-and-ziplines-showcase.mp4" type="video/mp4" />
       </video>
       <figcaption>Rails &amp; Ziplines in action. Footage from the Prime Rush launch gameplay trailer by SuperGaming. <a href="/rails-and-ziplines-showcase.mp4">Open video</a></figcaption>
     </figure>
     <div class="case-body">
       <aside><p class="eyebrow">Focus</p><p>Gameplay simulation<br />Networked movement<br />Unity editor tooling</p></aside>
-      <div><h2>The player experience</h2><p>Traversal has to feel responsive to the player using the rail, while the rest of the match sees the same movement. My work covered entry and exit, boost, direction changes, and the presentation of local and remote players.</p>
-      <h2>The authoring workflow</h2><p>I also worked on route placement and mesh baking in the Unity editor. Making routes easier to place and revise helped support iteration after playtests.</p>
-      <h2>What this case study covers</h2><p>This page describes my gameplay and tooling contributions at a high level. The final portfolio copy and supporting material will be reviewed separately.</p></div>
+      <div class="case-sections">
+        <section aria-labelledby="player-experience">
+          <h2 id="player-experience">The player experience</h2>
+          <p>Traversal has to feel responsive to the player using the rail, while the rest of the match sees the same movement. My work covered entry and exit, boost, direction changes, and the presentation of local and remote players.</p>
+          <figure class="case-figure case-clip" data-case-clip>
+            <picture><source media="(prefers-reduced-motion: no-preference)" srcset="/rail-player-experience.gif" /><img src="/rail-player-experience.webp" width="560" height="314" loading="lazy" alt="Prime Rush gameplay showing a player using a vertical zipline." /></picture>
+            <figcaption><span>In-game traversal · gameplay capture</span><button type="button" data-clip-toggle hidden>Pause preview</button></figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="authoring-workflow">
+          <h2 id="authoring-workflow">The authoring workflow</h2>
+          <p>I also worked on route placement and mesh baking in the Unity editor. Making routes easier to place and revise helped support iteration after playtests.</p>
+          <figure class="case-figure case-clip" data-case-clip>
+            <picture><source media="(prefers-reduced-motion: no-preference)" srcset="/rail-authoring-workflow.gif" /><img src="/rail-authoring-workflow.webp" width="960" height="540" loading="lazy" alt="Screen recording of the rail authoring workflow in the Unity editor." /></picture>
+            <figcaption><span>Rail authoring · Unity Editor capture</span><button type="button" data-clip-toggle hidden>Pause preview</button></figcaption>
+          </figure>
+        </section>
+
+      </div>
     </div>
   </article>
 </Base>
 
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-rails-showcase]');
+  if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.muted = true;
+    void video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+  }
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const clip of document.querySelectorAll('[data-case-clip]')) {
+    const toggle = clip.querySelector<HTMLButtonElement>('[data-clip-toggle]');
+    const source = clip.querySelector<HTMLSourceElement>('source');
+    if (!toggle || !source) continue;
+    let paused = false;
+    const update = () => {
+      toggle.hidden = !motion.matches;
+      source.media = paused ? 'not all' : motion.media;
+      toggle.textContent = paused ? 'Play preview' : 'Pause preview';
+    };
+    toggle.addEventListener('click', () => { paused = !paused; update(); });
+    motion.addEventListener('change', update);
+    update();
+  }
+</script>
+
 <style>
+  .rails-case { max-width: 75rem; }
+  .rails-case .case-figure, .rails-case .case-body { max-width: none; }
+  .case-sections > section + section { margin-top: 2rem; }
+  .case-sections h2 + p { max-width: 68ch; }
   .case-figure video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); }
+  .case-clip figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .75rem; }
+  .case-clip button { min-height: 24px; border: 0; padding: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
 </style>
