@@ -1,0 +1,39 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  caption: string;
+  width?: number;
+  height?: number;
+  loop?: boolean;
+  class?: string;
+}
+const { src, poster, label, caption, width = 800, height = 450, loop = false, class: className } = Astro.props;
+---
+<figure class:list={['gameplay-clip', className]}>
+  <video controls muted playsinline preload="none" loop={loop} data-gameplay-clip data-preview-loop={loop ? '' : undefined} poster={poster} width={width} height={height} aria-label={label}>
+    <source src={src} type="video/mp4" />
+  </video>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!(entry.target instanceof HTMLVideoElement) || !entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!motion.matches && entry.target.paused && entry.target.currentTime === 0) {
+          void entry.target.play().catch(() => { /* Native controls are available if autoplay is blocked. */ });
+        }
+      }
+    }, { threshold: .45 });
+    document.querySelectorAll('[data-preview-loop]').forEach(video => observer.observe(video));
+  }
+</script>
+
+<style>
+  video { display: block; width: 100%; height: auto; background: var(--bg); }
+</style>

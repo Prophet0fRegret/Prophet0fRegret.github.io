@@ -16,6 +16,36 @@ test('shareable pages include canonical URLs and a public JPEG preview', () => {
   assert.equal(readFileSync('dist/social-preview.jpg').subarray(0, 3).toString('hex'), 'ffd8ff');
 });
 
+test('the throwable showcase links to a case study with three loops and the extended clip', () => {
+  const home = read('dist/index.html');
+  const highlight = home.match(/<article[^>]*id="grenades"[^>]*>([^]*?)<\/article>/)?.[1] ?? '';
+  assert.deepEqual([...highlight.matchAll(/<source src="(\/[^\"]+\.mp4)"/g)].map(match => match[1]), ['/impulse-preview.mp4', '/incendiary-preview.mp4']);
+  assert.match(home, /href="\/work\/impulse-and-incendiary\/"/);
+  const page = read('dist/work/impulse-and-incendiary/index.html');
+  assert.match(page, /href="\/#grenades"/);
+  assert.equal((page.match(/<video\b[^>]*\bdata-preview-loop\b[^>]*>/g) ?? []).length, 3);
+  for (const name of ['impulse-preview', 'impulse-alt', 'incendiary-preview', 'incendiary-showcase']) {
+    assert.ok(page.includes(`src="/${name}.mp4"`));
+    assert.ok(page.includes(`poster="/${name}.webp"`));
+    assert.equal(readFileSync(`dist/${name}.mp4`).toString('ascii', 4, 8), 'ftyp');
+  }
+});
+
+test('Control Point links its looping capture preview to the match-flow case study', () => {
+  const home = read('dist/index.html');
+  assert.match(home, /srcset="\/domination-capture-preview\.gif"/);
+  assert.match(home, /href="\/work\/control-point-domination\/"/);
+  const page = read('dist/work/control-point-domination/index.html');
+  assert.match(page, /href="\/#domination"/);
+  assert.match(page, /<source src="\/domination-match-flow\.mp4" type="video\/mp4"/);
+  assert.ok(readFileSync('dist/domination-capture-preview.gif').includes(Buffer.from('NETSCAPE2.0\x03\x01\x00\x00\x00')));
+  assert.equal(readFileSync('dist/domination-match-flow.mp4').toString('ascii', 4, 8), 'ftyp');
+  for (const still of ['capture', 'contest', 'victory']) {
+    assert.ok(page.includes(`/domination-${still}.webp`));
+    assert.equal(readFileSync(`dist/domination-${still}.webp`).toString('ascii', 8, 12), 'WEBP');
+  }
+});
+
 test('featured gameplay and BSV work are present in the published build', () => {
   const home = read('dist/index.html');
   for (const label of ['Control Point Domination', 'Impulse &amp; Incendiary Nades', 'Out of Bounds', 'RenderDoc on Android']) {
