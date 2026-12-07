@@ -4,6 +4,16 @@ import { test } from 'node:test';
 
 const read = (pathname) => readFileSync(pathname, 'utf8');
 
+test('featured gameplay and BSV work are present in the published build', () => {
+  const home = read('dist/index.html');
+  for (const label of ['Control Point Domination', 'Impulse &amp; Incendiary Grenades', 'Out of Bounds', 'RenderDoc on Android']) {
+    assert.ok(home.includes(label), `Missing portfolio entry: ${label}`);
+  }
+  assert.match(home, /href="#bsv"/);
+  assert.match(home, /href="\/bsv-study\.svg"/);
+  assert.match(read('dist/bsv-study.svg'), /BUILD &amp; SERVICE MATRIX/);
+});
+
 test('GameTracker links to a standalone illustration with a shared chart and three supporting views', () => {
   assert.match(read('dist/index.html'), /href="\/gametracker-study\.svg"/);
   const graphic = read('dist/gametracker-study.svg');
